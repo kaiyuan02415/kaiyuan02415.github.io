@@ -1,5 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+import SelectedPubs from "../components/SelectedPubs.astro";
 ---
 
 <PageLayout title="CV" heading="Curriculum Vitae">
@@ -24,7 +25,8 @@ import PageLayout from "../layouts/PageLayout.astro";
       <div>
         <div class="title">Clemson University</div>
         <div class="sub">
-          Ph.D. in Computer Engineering · Advisor: Xiaolong Ma
+          Ph.D. in Computer Engineering · Advisor:
+          <a class="under" href="https://xiaolongma2016.com/">Xiaolong Ma</a>
         </div>
       </div>
       <div class="meta">Aug 2024 – Jul 2025</div>
@@ -46,37 +48,7 @@ import PageLayout from "../layouts/PageLayout.astro";
     </div>
   </section>
 
-  <section class="block">
-    <h2 class="section-title">Selected Publications</h2>
-    <div class="row">
-      <div>
-        <div class="title">
-          Forget-It-All: Multi-Concept Machine Unlearning via Concept-Aware
-          Neuron Masking
-        </div>
-        <div class="sub">
-          <strong>Kaiyuan Deng</strong>, Bo Hui, Gen Li, Jie Ji, Minghai Qin,
-          Geng Yuan, Xiaolong Ma
-        </div>
-      </div>
-      <div class="meta">ICML 2026</div>
-    </div>
-    <div class="row">
-      <div>
-        <div class="title">
-          Forget Many, Forget Right: Scalable and Precise Concept Unlearning in
-          Diffusion Models
-        </div>
-        <div class="sub">
-          <strong>Kaiyuan Deng</strong>, Gen Li, Yang Xiao, Bo Hui, Xiaolong Ma
-        </div>
-      </div>
-      <div class="meta">ICLR 2026</div>
-    </div>
-    <p class="more-link">
-      <a class="under" href="/publications/">Full list →</a>
-    </p>
-  </section>
+  <SelectedPubs moreLabel="Full list →" />
 
   <section class="block">
     <h2 class="section-title">Skills</h2>
@@ -134,17 +106,6 @@ import PageLayout from "../layouts/PageLayout.astro";
   .block {
     margin-top: 2.25rem;
   }
-  .bullets {
-    list-style: none;
-    padding: 0;
-  }
-  .bullets li {
-    padding: 0.55rem 0;
-    border-bottom: 1px dashed var(--border);
-  }
-  .bullets li:last-child {
-    border-bottom: 0;
-  }
   .skills {
     list-style: none;
     padding: 0;
@@ -166,23 +127,6 @@ import PageLayout from "../layouts/PageLayout.astro";
     font-size: 0.82rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-  }
-  .more-link {
-    margin-top: 0.85rem;
-    font-size: 0.9rem;
-    color: var(--fg-muted);
-    text-align: right;
-  }
-  .under {
-    color: var(--link);
-    border-bottom: 1px solid var(--border-strong);
-    transition:
-      color var(--t-base),
-      border-color var(--t-base);
-  }
-  .under:hover {
-    color: var(--link-hover);
-    border-bottom-color: var(--fg);
   }
 
   @media (max-width: 640px) {

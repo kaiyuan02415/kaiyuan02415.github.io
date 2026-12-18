@@ -1,78 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-
-interface Pub {
-  title: string;
-  authors: string;
-  venue: string;
-  year: number;
-  abstract: string;
-  links?: { label: string; href: string }[];
-}
-
-const publications: Pub[] = [
-  {
-    title:
-      "Forget-It-All: Multi-Concept Machine Unlearning via Concept-Aware Neuron Masking",
-    authors:
-      "**Kaiyuan Deng**, Bo Hui, Gen Li, Jie Ji, Minghai Qin, Geng Yuan, Xiaolong Ma",
-    venue: "ICML 2026",
-    year: 2026,
-    abstract:
-      "FIA, a training-free framework for multi-concept unlearning in diffusion models leveraging model sparsity. Introduces Contrastive Concept Saliency to quantify each weight's contribution to a target concept, identifies Concept-Sensitive Neurons through temporal and spatial analysis, and fuses per-concept masks into a unified multi-concept mask. Operates at under 0.3% overall sparsity and achieves SOTA across multi-object, NSFW, and artistic-style unlearning tasks.",
-    links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2601.06163" },
-      { label: "Code", href: "https://github.com/kaiyuan02415/Forget-It-All" },
-    ],
-  },
-  {
-    title:
-      "Forget Many, Forget Right: Scalable and Precise Concept Unlearning in Diffusion Models",
-    authors: "**Kaiyuan Deng**, Gen Li, Yang Xiao, Bo Hui, Xiaolong Ma",
-    venue: "ICLR 2026",
-    year: 2026,
-    abstract:
-      "ScaPre, a unified closed-form framework for scalable and precise large-scale concept unlearning. Combines a conflict-aware stable design (spectral trace regularization + geometry alignment) with an Informax Decoupler that confines updates to concept-relevant subspaces. Without extra data or auxiliary modules, ScaPre unlearns up to 5× more concepts than the best baseline, completing 50 concepts in 120 seconds.",
-    links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2601.06162" },
-      { label: "Code", href: "https://github.com/kaiyuan02415/ScaPre" },
-    ],
-  },
-  {
-    title:
-      "Sculpting Memory: Multi-Concept Forgetting in Diffusion Models via Dynamic Mask and Concept-Aware Optimization",
-    authors:
-      "Gen Li, Yang Xiao, Jie Ji, **Kaiyuan Deng**, Bo Hui, Linke Guo, Xiaolong Ma",
-    venue: "ICCV 2025",
-    year: 2025,
-    abstract:
-      "A novel unlearning framework combining a Dynamic Mask and a Concept-Aware Loss for multi-concept forgetting in text-to-image diffusion models. The dynamic mask adaptively updates gradient masks during optimization for selective weight modifications; the concept-aware loss enforces semantic consistency via superclass alignment and uses distillation to prevent unlearned concepts from resurfacing.",
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2504.09039" }],
-  },
-  {
-    title:
-      "GS2E: Gaussian Splatting is an Effective Data Generator for Event Stream Generation",
-    authors:
-      "Yuchen Li*, Chaoran Feng*, Zhenyu Tang, **Kaiyuan Deng**, Wangbo Yu, Yonghong Tian, Li Yuan",
-    venue: "NeurIPS 2025 (Datasets & Benchmarks)",
-    year: 2025,
-    abstract:
-      "GS2E, a large-scale synthetic event dataset for high-fidelity 3D event-based vision, comprising 1,150+ scenes. Reconstructs photorealistic static scenes via 3D Gaussian Splatting from sparse multi-view RGB images, then runs a physically-informed event simulation pipeline with adaptive trajectory interpolation and contrast-threshold modeling.",
-    links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2505.15287" },
-      { label: "Project", href: "https://intothemild.github.io/GS2E.github.io/" },
-    ],
-  },
-  {
-    title:
-      "Privacy-Preserving Detection Method for Transmission Lines Based on Edge Collaboration",
-    authors: "Quan Shi*, **Kaiyuan Deng***",
-    venue: "IEEE TrustCom 2024",
-    year: 2024,
-    abstract:
-      "SecYOLOv7, a secure single-stage detector for privacy-preserving transmission-line inspection. Uses Shamir secret-sharing-based MPC across two non-colluding edge servers to perform Secure Feature Contraction, Secure Bounding-Box Prediction, and Secure Object Classification. Maintains computation error around 1e-4 with 2.113s runtime and 95.15 MB communication overhead.",
-  },
-];
+import { publications, renderAuthors } from "../data/publications";
 
 // group by year, descending
 const grouped = publications.reduce(
@@ -86,13 +14,13 @@ const years = Object.keys(grouped)
   .map(Number)
   .sort((a, b) => b - a);
 
-// tiny markdown-ish bold renderer for **text**
-function renderAuthors(s: string) {
-  return s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-}
 ---
 
-<PageLayout title="Publications" heading="Publications">
+<PageLayout
+  title="Publications"
+  heading="Publications"
+  description="Publications by Kaiyuan Deng on concept unlearning in diffusion models, generative models and trustworthy AI."
+>
   <p class="muted intro">
     <span class="star">*</span> denotes equal contribution. For an up-to-date list,
     see my
@@ -116,26 +44,16 @@ function renderAuthors(s: string) {
                 <span class="pub-venue">{p.venue}</span>
                 {p.links && p.links.length > 0 && (
                   <span class="pub-links">
-                    {p.links.map((l) => {
-                      const variant =
-                        l.label.toLowerCase() === "arxiv"
-                          ? "pub-link-arxiv"
-                          : l.label.toLowerCase() === "code"
-                            ? "pub-link-code"
-                            : l.label.toLowerCase() === "project"
-                              ? "pub-link-project"
-                              : "";
-                      return (
-                        <a
-                          href={l.href}
-                          class:list={["pub-link", "bare", variant]}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          [{l.label}]
-                        </a>
-                      );
-                    })}
+                    {p.links.map((l) => (
+                      <a
+                        href={l.href}
+                        class="pub-link bare"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        [{l.label}]
+                      </a>
+                    ))}
                   </span>
                 )}
               </div>
@@ -212,40 +130,10 @@ function renderAuthors(s: string) {
     display: inline-flex;
     gap: 0.35rem;
   }
-  .pub-link {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--fg-muted);
-    padding: 0.18rem 0.4rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    transition:
-      color var(--t-base),
-      border-color var(--t-base),
-      background var(--t-base);
-  }
-  .pub-link:hover {
-    color: var(--fg);
-    border-color: var(--border-strong);
-    background: var(--bg-elev);
-  }
   .pub-abs {
     color: var(--fg-muted);
     font-size: 0.93rem;
     line-height: 1.6;
     margin: 0;
-  }
-  .under {
-    color: var(--link);
-    border-bottom: 1px solid var(--border-strong);
-    transition:
-      color var(--t-base),
-      border-color var(--t-base);
-  }
-  .under:hover {
-    color: var(--link-hover);
-    border-bottom-color: var(--fg);
   }
 </style>

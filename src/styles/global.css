@@ -244,6 +244,72 @@ main {
   margin-top: 0.15rem;
 }
 
+/* ===== Shared link / chip styles ===== */
+.under {
+  color: var(--link);
+  border-bottom: 1px solid var(--border-strong);
+  transition:
+    color var(--t-base),
+    border-color var(--t-base);
+}
+.under:hover {
+  color: var(--link-hover);
+  border-bottom-color: var(--fg);
+}
+
+.pub-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+  padding: 0.18rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition:
+    color var(--t-base),
+    border-color var(--t-base),
+    background var(--t-base);
+}
+.pub-link:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  background: var(--bg-elev);
+}
+
+.more-link {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  text-align: right;
+}
+
+/* Neutral pill used for news tags */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  vertical-align: 0.05em;
+  white-space: nowrap;
+  color: var(--fg);
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+}
+
+/* Own name in author lists */
+.authors strong {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--fg-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 720px) {
   h1 {
@@ -255,8 +321,9 @@ main {
 }
 
 /* ===== Light theme =====
-   Default is dark (the :root tokens above). When the user opts into light,
-   the inline script in BaseLayout sets data-theme="light" on <html>. */
+   The :root tokens above are the dark palette. Light is the site default:
+   the inline script in BaseLayout sets data-theme="light" on <html> unless
+   the visitor has chosen dark. */
 :root[data-theme="light"] {
   --bg: #ffffff;
   --bg-elev: #f5f5f5;

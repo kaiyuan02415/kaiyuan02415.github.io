@@ -1,0 +1,52 @@
+---
+import { selectedPublications, renderAuthors } from "../data/publications";
+
+interface Props {
+  moreLabel?: string;
+}
+const { moreLabel = "See all publications →" } = Astro.props;
+---
+
+<section class="block">
+  <h2 class="section-title">Selected Publications</h2>
+  {
+    selectedPublications.map((p) => (
+      <div class="row">
+        <div>
+          <div class="title">{p.title}</div>
+          <div class="sub authors" set:html={renderAuthors(p.authors)} />
+          {p.links && p.links.length > 0 && (
+            <div class="row-actions">
+              {p.links.map((l) => (
+                <a
+                  class="pub-link bare"
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  [{l.label}]
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="meta">{p.venue}</div>
+      </div>
+    ))
+  }
+  <p class="more-link">
+    <a class="bare under" href="/publications/">{moreLabel}</a>
+  </p>
+</section>
+
+<style>
+  .block {
+    margin-top: 2.5rem;
+  }
+  .row-actions {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProfileSidebar from "../components/ProfileSidebar.astro";
+import SelectedPubs from "../components/SelectedPubs.astro";
+import { news } from "../data/publications";
 ---
 
 <BaseLayout>
@@ -20,12 +22,31 @@ import ProfileSidebar from "../components/ProfileSidebar.astro";
       </p>
       <p>
         My research sits at the intersection of <strong>Generative Models</strong
-        > and <strong>Trustworthy AI</strong>.
+        > and <strong>Trustworthy AI</strong>. Currently I work on concept
+        unlearning in diffusion models: erasing many concepts at once, precisely
+        and at scale, and auditing what an unlearned model has actually erased.
       </p>
       <p class="muted small">
         You can reach me at <a class="bare under" href="mailto:kaiyuan0415@arizona.edu">
           kaiyuan0415@arizona.edu</a>.
       </p>
+      <section class="block">
+        <h2 class="section-title">News</h2>
+        {
+          news.map((n) => (
+            <div class="row">
+              <div class="title">
+                <span class="tag">{n.tag}</span>
+                <Fragment set:html={n.html} />
+              </div>
+              <div class="meta">{n.date}</div>
+            </div>
+          ))
+        }
+      </section>
+
+      <SelectedPubs />
+
       <section class="block">
         <h2 class="section-title">Education</h2>
         <div class="row">
@@ -73,104 +94,6 @@ import ProfileSidebar from "../components/ProfileSidebar.astro";
           <div class="meta">Sep 2020 – Jun 2024</div>
         </div>
       </section>
-
-      <section class="block">
-        <h2 class="section-title">Selected Publications</h2>
-        <div class="row">
-          <div>
-            <div class="title">
-              Forget-It-All: Multi-Concept Machine Unlearning via Concept-Aware
-              Neuron Masking
-            </div>
-            <div class="sub">
-              <strong>Kaiyuan Deng</strong>, Bo Hui, Gen Li, Jie Ji, Minghai
-              Qin, Geng Yuan, Xiaolong Ma
-            </div>
-            <div class="row-actions">
-              <a
-                class="pub-link bare"
-                href="https://arxiv.org/abs/2601.06163"
-                target="_blank"
-                rel="noopener noreferrer">[arXiv]</a>
-              <a
-                class="pub-link bare"
-                href="https://github.com/kaiyuan02415/Forget-It-All"
-                target="_blank"
-                rel="noopener noreferrer">[Code]</a>
-            </div>
-          </div>
-          <div class="meta">ICML 2026</div>
-        </div>
-        <div class="row">
-          <div>
-            <div class="title">
-              Forget Many, Forget Right: Scalable and Precise Concept Unlearning
-              in Diffusion Models
-            </div>
-            <div class="sub">
-              <strong>Kaiyuan Deng</strong>, Gen Li, Yang Xiao, Bo Hui, Xiaolong
-              Ma
-            </div>
-            <div class="row-actions">
-              <a
-                class="pub-link bare"
-                href="https://arxiv.org/abs/2601.06162"
-                target="_blank"
-                rel="noopener noreferrer">[arXiv]</a>
-              <a
-                class="pub-link bare"
-                href="https://github.com/kaiyuan02415/ScaPre"
-                target="_blank"
-                rel="noopener noreferrer">[Code]</a>
-            </div>
-          </div>
-          <div class="meta">ICLR 2026</div>
-        </div>
-        <p class="more-link">
-          <a class="bare under" href="/publications/"
-            >See all publications →</a>
-        </p>
-      </section>
-
-      <section class="block">
-        <h2 class="section-title">News</h2>
-        <div class="row">
-          <div>
-            <div class="title">
-              <span class="tag tag-paper">Paper</span>
-              <em>Forget-It-All</em> (FIA) accepted to ICML 2026.
-            </div>
-          </div>
-          <div class="meta">2026</div>
-        </div>
-        <div class="row">
-          <div>
-            <div class="title">
-              <span class="tag tag-paper">Paper</span>
-              <em>ScaPre</em> accepted to ICLR 2026.
-            </div>
-          </div>
-          <div class="meta">2026</div>
-        </div>
-        <div class="row">
-          <div>
-            <div class="title">
-              <span class="tag tag-life">Life</span>
-              Started Ph.D. at the University of Arizona.
-            </div>
-          </div>
-          <div class="meta">Aug 2025</div>
-        </div>
-        <div class="row">
-          <div>
-            <div class="title">
-              <span class="tag tag-life">Life</span>
-              Left Chengdu, the city I grew up in.
-            </div>
-          </div>
-          <div class="meta">Jul 2024</div>
-        </div>
-      </section>
     </article>
   </div>
 </BaseLayout>
@@ -207,92 +130,6 @@ import ProfileSidebar from "../components/ProfileSidebar.astro";
 
   .block {
     margin-top: 2.5rem;
-  }
-
-  .interests {
-    list-style: none;
-    padding: 0;
-  }
-
-  .interests li {
-    padding: 0.55rem 0;
-    border-bottom: 1px dashed var(--border);
-    color: var(--fg);
-  }
-  .interests li:last-child {
-    border-bottom: 0;
-  }
-
-  .more-link {
-    margin-top: 0.85rem;
-    font-size: 0.9rem;
-    color: var(--fg-muted);
-    text-align: right;
-  }
-
-  /* Author name (own) underlined in publication rows */
-  .block .row .sub :global(strong) {
-    text-decoration: underline;
-    text-decoration-color: var(--fg-muted);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .row-actions {
-    margin-top: 0.5rem;
-    display: flex;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-  .pub-link {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--fg-muted);
-    padding: 0.18rem 0.4rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    transition:
-      color var(--t-base),
-      border-color var(--t-base),
-      background var(--t-base);
-  }
-  .pub-link:hover {
-    color: var(--fg);
-    border-color: var(--border-strong);
-    background: var(--bg-elev);
-  }
-  /* News tags: neutral pill */
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 0.05rem 0.4rem;
-    border-radius: 4px;
-    margin-right: 0.5rem;
-    vertical-align: 0.05em;
-    white-space: nowrap;
-  }
-  .tag-paper,
-  .tag-life {
-    color: var(--fg);
-    background: var(--bg-elev);
-    border: 1px solid var(--border-strong);
-  }
-
-  /* In-prose link style */
-  .under {
-    border-bottom: 1px solid var(--border-strong);
-    color: var(--link);
-    transition:
-      color var(--t-base),
-      border-color var(--t-base);
-  }
-  .under:hover {
-    color: var(--link-hover);
-    border-bottom-color: var(--fg);
   }
 
   @media (max-width: 900px) {
