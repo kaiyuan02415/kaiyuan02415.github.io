@@ -31,23 +31,6 @@ import { news } from "../data/publications";
           kaiyuan0415@arizona.edu</a>.
       </p>
       <section class="block">
-        <h2 class="section-title">News</h2>
-        {
-          news.map((n) => (
-            <div class="row">
-              <div class="title">
-                <span class="tag">{n.tag}</span>
-                <Fragment set:html={n.html} />
-              </div>
-              <div class="meta">{n.date}</div>
-            </div>
-          ))
-        }
-      </section>
-
-      <SelectedPubs />
-
-      <section class="block">
         <h2 class="section-title">Education</h2>
         <div class="row">
           <div>
@@ -93,6 +76,23 @@ import { news } from "../data/publications";
           </div>
           <div class="meta">Sep 2020 – Jun 2024</div>
         </div>
+      </section>
+
+      <SelectedPubs />
+
+      <section class="block">
+        <h2 class="section-title">News</h2>
+        {
+          news.map((n) => (
+            <div class="row">
+              <div class="title">
+                <span class="tag">{n.tag}</span>
+                <Fragment set:html={n.html} />
+              </div>
+              <div class="meta">{n.date}</div>
+            </div>
+          ))
+        }
       </section>
     </article>
   </div>
