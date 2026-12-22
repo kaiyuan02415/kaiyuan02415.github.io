@@ -42,5 +42,5 @@ export const SOCIALS = [
 export const NAV = [
   { name: "About", href: "/" },
   { name: "Publications", href: "/publications/" },
-  { name: "CV", href: "/cv/" },
+  { name: "CV", href: "/Kaiyuan_Deng_CV.pdf", download: true },
 ];

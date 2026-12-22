@@ -1,10 +1,5 @@
 ---
 import { selectedPublications, renderAuthors } from "../data/publications";
-
-interface Props {
-  moreLabel?: string;
-}
-const { moreLabel = "See all publications →" } = Astro.props;
 ---
 
 <section class="block">
@@ -35,7 +30,7 @@ const { moreLabel = "See all publications →" } = Astro.props;
     ))
   }
   <p class="more-link">
-    <a class="bare under" href="/publications/">{moreLabel}</a>
+    <a class="bare under" href="/publications/">See all publications →</a>
   </p>
 </section>
 

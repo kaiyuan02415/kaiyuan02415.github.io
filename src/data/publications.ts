@@ -1,5 +1,5 @@
 // Single source of truth for publications.
-// Used by the home page (selected), the CV page (selected) and /publications (all).
+// Used by the home page (selected) and /publications (all).
 // Wrap own name in **…** to bold it; mark equal contribution with *.
 
 export interface PubLink {
@@ -9,12 +9,12 @@ export interface PubLink {
 
 export interface Pub {
   title: string;
-  /** Short name used in news items, e.g. "TRACER". */
+  /** Short name, e.g. "TRACER"; lowercased, it is the anchor on /publications. */
   short?: string;
   authors: string;
   venue: string;
   year: number;
-  /** Show on the home page and CV. */
+  /** Show on the home page. */
   selected?: boolean;
   /** First-author paper. */
   first?: boolean;
@@ -119,18 +119,18 @@ export function renderAuthors(s: string): string {
 export const news: { tag: "Paper" | "Life"; html: string; date: string }[] = [
   {
     tag: "Paper",
-    html: "<em>TRACER</em> accepted to ICLR 2027.",
+    html: '<a class="bare under" href="/publications/#tracer"><em>TRACER</em></a> accepted to ICLR 2027.',
     date: "Dec 2026",
   },
   {
     tag: "Paper",
-    html: "<em>Forget-It-All</em> (FIA) accepted to ICML 2026.",
-    date: "2026",
+    html: '<a class="bare under" href="/publications/#forget-it-all"><em>Forget-It-All</em></a> accepted to ICML 2026.',
+    date: "Apr 2026",
   },
   {
     tag: "Paper",
-    html: "<em>ScaPre</em> accepted to ICLR 2026.",
-    date: "2026",
+    html: '<a class="bare under" href="/publications/#scapre"><em>ScaPre</em></a> accepted to ICLR 2026.',
+    date: "Jan 2026",
   },
   {
     tag: "Life",

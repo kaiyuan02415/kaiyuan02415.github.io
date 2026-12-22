@@ -37,7 +37,7 @@ const years = Object.keys(grouped)
         <h2 class="section-title">{year}</h2>
         <ol class="pubs">
           {grouped[year].map((p) => (
-            <li class="pub">
+            <li class="pub" id={p.short?.toLowerCase()}>
               <div class="pub-title">{p.title}</div>
               <div class="pub-authors" set:html={renderAuthors(p.authors)} />
               <div class="pub-meta-row">
@@ -85,6 +85,9 @@ const years = Object.keys(grouped)
   .pub {
     padding: 1rem 0 1.1rem;
     border-bottom: 1px dashed var(--border);
+  }
+  .pub[id] {
+    scroll-margin-top: 5rem;
   }
   .pub:last-child {
     border-bottom: 0;

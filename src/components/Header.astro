@@ -22,7 +22,11 @@ const current = normalize(pathname);
                   : current.startsWith(item.href);
               return (
                 <li>
-                  <a href={item.href} class={active ? "active" : ""}>
+                  <a
+                    href={item.href}
+                    class={active ? "active" : ""}
+                    download={item.download}
+                  >
                     {item.name}
                   </a>
                 </li>
