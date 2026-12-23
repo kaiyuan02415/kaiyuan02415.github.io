@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProfileSidebar from "../components/ProfileSidebar.astro";
 import SelectedPubs from "../components/SelectedPubs.astro";
+import Sponsors from "../components/Sponsors.astro";
 import { news } from "../data/publications";
 ---
 
@@ -96,6 +97,8 @@ import { news } from "../data/publications";
           ))
         }
       </section>
+
+      <Sponsors />
     </article>
   </div>
 </BaseLayout>

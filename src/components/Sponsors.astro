@@ -1,0 +1,77 @@
+---
+// Logos live in public/sponsors as <id>-light.svg / <id>-dark.svg (for light / dark theme).
+const sponsors = [
+  {
+    id: "lambda",
+    name: "Lambda",
+    href: "https://lambda.com/",
+    width: 149,
+    height: 32,
+  },
+  {
+    id: "arizona",
+    name: "The University of Arizona",
+    href: "https://www.arizona.edu/",
+    width: 169,
+    height: 40,
+  },
+];
+---
+
+<section class="block">
+  <h2 class="section-title">Sponsors</h2>
+  <div class="logos">
+    {
+      sponsors.map((s) => (
+        <a
+          class="bare logo"
+          href={s.href}
+          aria-label={s.name}
+          title={s.name}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {["light", "dark"].map((t) => (
+            <img
+              class={`on-${t}`}
+              src={`/sponsors/${s.id}-${t}.svg`}
+              alt=""
+              width={s.width}
+              height={s.height}
+            />
+          ))}
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .block {
+    margin-top: 2.5rem;
+  }
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    padding: 0.75rem 0;
+  }
+  .logos .logo {
+    border-bottom: 0;
+    transition: opacity var(--t-base);
+  }
+  .logo:hover {
+    opacity: 0.7;
+  }
+  /* Dark is the default palette; light is set on <html>. */
+  .on-light {
+    display: none;
+  }
+  :global([data-theme="light"]) .on-light {
+    display: block;
+  }
+  :global([data-theme="light"]) .on-dark {
+    display: none;
+  }
+</style>
