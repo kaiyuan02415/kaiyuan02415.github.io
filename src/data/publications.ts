@@ -75,6 +75,21 @@ export const publications: Pub[] = [
   },
   {
     title:
+      "FADE: Frame-Aware Diffusion-Transformer-based Multi-Concept Erasure for Video Unlearning",
+    short: "FADE",
+    authors:
+      "Yuchen Li*, **Kaiyuan Deng***, Chaoran Feng, Zhenyu Tang, Li Yuan",
+    venue: "arXiv 2026",
+    year: 2026,
+    abstract:
+      "FADE, a frame-aware framework for multi-concept unlearning in text-to-video diffusion models. A joint closed-form key/value edit first suppresses all target concepts; per-concept low-rank adapters, gated by frame index and denoising timestep, then remove residual per-frame leakage, and a similarity-based soft router combines them according to the prompt. With 16 concepts erased from Wan2.1-T2V-1.3B, FADE reduces residual accuracy on the object benchmark to 4.9%, against 15.5% for the strongest of eight baselines, while keeping the VBench average within 0.9% of the unedited model.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2610.03980" },
+      { label: "Code", href: "https://github.com/INTOTHEMILD/FADE" },
+    ],
+  },
+  {
+    title:
       "Sculpting Memory: Multi-Concept Forgetting in Diffusion Models via Dynamic Mask and Concept-Aware Optimization",
     authors:
       "Gen Li, Yang Xiao, Jie Ji, **Kaiyuan Deng**, Bo Hui, Linke Guo, Xiaolong Ma",
@@ -82,7 +97,13 @@ export const publications: Pub[] = [
     year: 2025,
     abstract:
       "A novel unlearning framework combining a Dynamic Mask and a Concept-Aware Loss for multi-concept forgetting in text-to-image diffusion models. The dynamic mask adaptively updates gradient masks during optimization for selective weight modifications; the concept-aware loss enforces semantic consistency via superclass alignment and uses distillation to prevent unlearned concepts from resurfacing.",
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2504.09039" }],
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2504.09039" },
+      {
+        label: "Code",
+        href: "https://github.com/coulsonlee/Sculpting-Memory-ICCV-2025",
+      },
+    ],
   },
   {
     title:
@@ -95,6 +116,7 @@ export const publications: Pub[] = [
       "GS2E, a large-scale synthetic event dataset for high-fidelity 3D event-based vision, comprising 1,150+ scenes. Reconstructs photorealistic static scenes via 3D Gaussian Splatting from sparse multi-view RGB images, then runs a physically-informed event simulation pipeline with adaptive trajectory interpolation and contrast-threshold modeling.",
     links: [
       { label: "arXiv", href: "https://arxiv.org/abs/2505.15287" },
+      { label: "Code", href: "https://github.com/PKU-YuanGroup/GS2E" },
       { label: "Project", href: "https://intothemild.github.io/GS2E.github.io/" },
     ],
   },
